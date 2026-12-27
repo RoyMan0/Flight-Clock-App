@@ -20,6 +20,7 @@ def datas(core, desktop):
         (os.path.join(core, "icons"), "icons"),
         (os.path.join(core, "assets", "world_daylight"), os.path.join("assets", "world_daylight")),
         (os.path.join(core, "airports.json"), "."),
+        (os.path.join(core, "aircraft_types.json"), "."),
         (os.path.join(core, "airbus.mp3"), "."),
         (os.path.join(core, "espn.mp3"), "."),
         (os.path.join(core, "config", "config.example.json"), "config"),

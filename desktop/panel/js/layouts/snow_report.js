@@ -13,8 +13,9 @@
     ['HEAVY_SNOW', 5101], ['LIGHT_SNOW', 5100], ['FLURR', 5001], ['SNOW', 5000],
     ['DRIZZLE', 4000], ['LIGHT_RAIN', 4200], ['HEAVY_RAIN', 4201], ['RAIN', 4001], ['SHOWER', 4000],
     ['FOG', 2000], ['MIST', 2000], ['HAZE', 2000],
+    ['PARTLY', 1101], ['SLIGHTLY_CLOUD', 1101],
     ['MOSTLY_CLOUD', 1102], ['OVERCAST', 1001], ['CLOUDY', 1001],
-    ['PARTLY', 1101], ['SLIGHTLY_CLOUD', 1101], ['MOSTLY_SUN', 1100], ['MOSTLY_CLEAR', 1100],
+    ['MOSTLY_SUN', 1100], ['MOSTLY_CLEAR', 1100],
     ['SUN', 1000], ['CLEAR', 1000],
   ];
   const iconCode = (type) => {
@@ -46,7 +47,7 @@
   function statsPage(cells, r, m) {
     // Left: today's weather and high / low
     const w = r.weather || {};
-    cells.push(B.icon(0, 1, 6, 4, { kind: 'weather', code: iconCode(w.type) }));
+    cells.push(B.icon(0, 1, 6, 4, { kind: 'weather', code: iconCode(w.type), animate: m.animated_icons !== false }));
     const hi = temp(w.high, m), lo = temp(w.low, m);
     if (hi) cells.push(B.text(0, 5, 6, B.pad(hi, 6, 'center'), { color: [255, 190, 90] }));
     if (lo) cells.push(B.text(0, 6, 6, B.pad(lo, 6, 'center'), { color: [120, 180, 255] }));
@@ -85,7 +86,7 @@
     days.forEach((d, i) => {
       const x = i * 8, day = parseDay(d.date);
       cells.push(B.text(x, 1, 8, B.pad(day ? DAYS[day.getDay()] : '---', 8, 'center'), { color: [200, 200, 200] }));
-      cells.push(B.icon(x + 1, 2, 6, 3, { kind: 'weather', code: iconCode(d.type) }));
+      cells.push(B.icon(x + 1, 2, 6, 3, { kind: 'weather', code: iconCode(d.type), animate: m.animated_icons !== false }));
       // Temperatures always on the first line and any snow under them, so the days line up
       const t = `${temp(d.high, m)}/${temp(d.low, m)}`;
       cells.push(B.text(x, 5, 8, B.pad(B.fit(t, 8), 8, 'center'), { color: [255, 190, 90] }));

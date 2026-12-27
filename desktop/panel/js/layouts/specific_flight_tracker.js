@@ -6,7 +6,7 @@
     const f = m.flight || {};
     const d = new Date(now);
     const cells = [
-      B.text(0, 0, 14, B.fit(f.callsign || '', 14), { color: [255, 215, 120] }),
+      B.text(0, 0, 15, B.fit(f.legs ? `${f.callsign} LEG${f.leg}/${f.legs}` : f.callsign || '', 15), { color: [255, 215, 120] }),
       B.text(16, 0, 8, B.pad(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(' ', ''), 8, 'right'), { color: B.DIM }),
       B.big(0, 1, 9, 3, B.pad(f.origin || '?', 3), { color: f.origin_color || B.WHITE }),
       B.big(10, 1, 3, 3, '>', { color: B.DIM }),
@@ -23,6 +23,6 @@
     const place = near ? `near ${near}` : m.region ? `over ${m.region}` : '';   // region: sea/ocean or country
     if (place) cells.push(B.text(0, 7, nw, B.fit(place, nw), { color: [190, 160, 255] }));
     if (m.count > 1) cells.push(B.text(21, 7, 3, B.pad(`${m.index + 1}/${m.count}`, 3, 'right'), { color: B.DIM }));
-    return { key: f.callsign || m.index, cells };
+    return { key: f.legs ? `${f.callsign}:${f.leg}` : f.callsign || m.index, cells };
   };
 })(window.FC);

@@ -14,7 +14,7 @@
     cells.push(B.big(0, 1, 15, 3, B.pad(m.time, 5, 'right'), { color: clock }));
     if (m.ampm) cells.push(B.text(15, 3, 2, m.ampm, { color: clock, dim: true }));
     const today = (m.forecast || [])[0];
-    if (today) cells.push(B.icon(18, 1, 6, 3, { kind: 'weather', code: today.code, night: m.daytime === false }));
+    if (today) cells.push(B.icon(18, 1, 6, 3, { kind: 'weather', code: today.code, night: m.daytime === false, animate: m.animated_icons !== false }));
 
     const alerts = m.alerts || [];
     if (alerts.length) {
@@ -26,7 +26,7 @@
       const x = i * 8;
       // d.day: a weekday ("Sat"), or a part of the day ("Morn", "Nite") with forecast_mode periods
       cells.push(B.text(x, 5, 4, B.fit(d.day, 4), { color: [200, 200, 200] }));
-      cells.push(B.icon(x + 4, 5, 3, 2, { kind: 'weather', code: d.code, night: !!d.night }));
+      cells.push(B.icon(x + 4, 5, 3, 2, { kind: 'weather', code: d.code, night: !!d.night, animate: m.animated_icons !== false }));
       cells.push(B.text(x, 6, 4, B.fit(`${d.max}°`, 4), { color: [255, 190, 110] }));
       cells.push(B.text(x, 7, 4, B.fit(`${d.min}°`, 4), { color: [140, 180, 255] }));
     });

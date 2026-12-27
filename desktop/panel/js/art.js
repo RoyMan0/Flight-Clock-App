@@ -37,8 +37,8 @@ window.FC = window.FC || {};
   };
 
   const cloud = (p, x, y, s, fill) =>
-    `<path transform="translate(${x} ${y}) scale(${s})" d="M10 30a9 9 0 0 1 1-18 13 13 0 0 1 25-3 10 10 0 0 1 12 9 7 7 0 0 1-1 12z"
-      fill="${fill || p.cloud}" stroke="${p.cloudEdge}" stroke-width="${2.2 / s}" stroke-linejoin="round"/>`;
+    `<g class="cl"><path transform="translate(${x} ${y}) scale(${s})" d="M10 30a9 9 0 0 1 1-18 13 13 0 0 1 25-3 10 10 0 0 1 12 9 7 7 0 0 1-1 12z"
+      fill="${fill || p.cloud}" stroke="${p.cloudEdge}" stroke-width="${2.2 / s}" stroke-linejoin="round"/></g>`;
   const sun = (p, x, y, r) => {
     let rays = '';
     for (let i = 0; i < 8; i++) {
@@ -52,33 +52,52 @@ window.FC = window.FC || {};
   const drops = (p, n, heavy) => {
     let s = '';
     for (let i = 0; i < n; i++) s += `<line x1="${20 + i * 9}" y1="38" x2="${16 + i * 9}" y2="${heavy ? 47 : 44}"/>`;
-    return `<g stroke="${p.rain}" stroke-width="3" stroke-linecap="round">${s}</g>`;
+    return `<g class="dr" stroke="${p.rain}" stroke-width="3" stroke-linecap="round">${s}</g>`;
   };
   const flakes = (p) => [20, 31, 42].map((x, i) =>
-    `<g transform="translate(${x} ${41 + (i % 2) * 3})" stroke="${p.snow}" stroke-width="2" stroke-linecap="round">
-      <line x1="-3.5" y1="0" x2="3.5" y2="0"/><line x1="-1.8" y1="-3" x2="1.8" y2="3"/><line x1="-1.8" y1="3" x2="1.8" y2="-3"/></g>`).join('');
+    `<g class="fl fl${i}"><g transform="translate(${x} ${41 + (i % 2) * 3})" stroke="${p.snow}" stroke-width="2" stroke-linecap="round">
+      <line x1="-3.5" y1="0" x2="3.5" y2="0"/><line x1="-1.8" y1="-3" x2="1.8" y2="3"/><line x1="-1.8" y1="3" x2="1.8" y2="-3"/></g></g>`);
 
-  FC.weatherSVG = (code, night, kind = 'flip') => {
+  // Motion for the flip board's icons (the LED panel's are utilities/icon_anim.py in core-src;
+  // e-ink stays still). CSS inside the SVG, so it runs in an <img>. Classes: orb = sun or moon,
+  // cl = cloud, dr / fl / fg / bo = drops, flakes, fog lines, bolt.
+  const wet = new Set(['rain', 'heavy_rain', 'snow', 'sleet', 'storm']);
+  const motion = (kind, night) => {
+    const rules = [`.orb{animation:glow ${night ? 5 : 2.5}s ease-in-out infinite alternate}`,
+                   '@keyframes glow{from{opacity:.72}to{opacity:1}}'];
+    if (!wet.has(kind)) rules.push('.cl{animation:sway 5s ease-in-out infinite alternate}',
+      `@keyframes sway{from{transform:translateX(${kind === 'cloudy' ? -1 : -3}px)}to{transform:translateX(${kind === 'cloudy' ? 1 : 4}px)}}`);
+    rules.push('.dr line,.fl{animation:fall .9s linear infinite}', '.fl{animation-duration:2.2s}',
+      '@keyframes fall{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}75%{opacity:1}100%{transform:translateY(5px);opacity:0}}');
+    for (let i = 1; i < 5; i++) rules.push(`.dr line:nth-child(${i}){animation-delay:-${(i * 0.37) % 0.9}s}`);
+    [0, 0.8, 1.5].forEach((d, i) => rules.push(`.fl${i}{animation-delay:-${d}s}`));
+    rules.push('.fg line{animation:fog 3s ease-in-out infinite alternate}', '.fg line:nth-child(2){animation-direction:alternate-reverse}',
+      '@keyframes fog{from{transform:translateX(-3px);opacity:.55}to{transform:translateX(3px);opacity:1}}',
+      '.bo{animation:bolt 4s linear infinite}', '@keyframes bolt{0%,4%{opacity:1}5%,8%{opacity:.25}9%,14%{opacity:1}30%,100%{opacity:.6}}');
+    return `<style>${rules.join('')}</style>`;
+  };
+
+  FC.weatherSVG = (code, night, kind = 'flip', animate = false) => {
     const p = PAL[kind] || PAL.flip;
     const c = condition(code);
     night = night || c.night;
-    const orb = (x, y, r) => (night ? moon(p, x, y, r) : sun(p, x, y, r));
+    const orb = (x, y, r) => `<g class="orb">${night ? moon(p, x, y, r) : sun(p, x, y, r)}</g>`;
     let body;
     switch (c.kind) {
-      case 'clear': body = night ? moon(p, 32, 24, 14) : sun(p, 32, 24, 11); break;
+      case 'clear': body = orb(32, 24, night ? 14 : 11); break;
       case 'mostly_clear': body = orb(26, 20, 9) + cloud(p, 26, 22, 0.62); break;
       case 'partly': body = orb(22, 17, 9) + cloud(p, 16, 14, 0.85); break;
       case 'cloudy': body = cloud(p, 2, 8, 1.15, p.cloud); break;
       case 'fog': body = cloud(p, 6, 2, 0.95) +
-        `<g stroke="${p.fog}" stroke-width="3" stroke-linecap="round"><line x1="12" y1="38" x2="52" y2="38"/><line x1="18" y1="45" x2="46" y2="45"/></g>`; break;
+        `<g class="fg" stroke="${p.fog}" stroke-width="3" stroke-linecap="round"><line x1="12" y1="38" x2="52" y2="38"/><line x1="18" y1="45" x2="46" y2="45"/></g>`; break;
       case 'rain': body = cloud(p, 6, 0, 1, p.cloud) + drops(p, 3); break;
       case 'heavy_rain': body = cloud(p, 6, 0, 1, p.dark) + drops(p, 4, true); break;
-      case 'snow': body = cloud(p, 6, 0, 1) + flakes(p); break;
-      case 'sleet': body = cloud(p, 6, 0, 1) + drops(p, 2) + flakes(p).split('</g>')[0] + '</g>'; break;
+      case 'snow': body = cloud(p, 6, 0, 1) + flakes(p).join(''); break;
+      case 'sleet': body = cloud(p, 6, 0, 1) + drops(p, 2) + flakes(p)[0]; break;
       case 'storm': body = cloud(p, 6, 0, 1, p.dark) +
-        `<path d="M33 30l-7 10h6l-4 9 11-13h-6l4-6z" fill="${p.bolt}"/>`; break;
+        `<path d="M33 30l-7 10h6l-4 9 11-13h-6l4-6z" fill="${p.bolt}" class="bo"/>`; break;
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 50">${body}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 50">${animate ? motion(c.kind, night) : ''}${body}</svg>`;
   };
 
   FC.glyphSVG = (name, kind = 'flip') => {

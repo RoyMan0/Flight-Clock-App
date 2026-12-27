@@ -298,7 +298,7 @@ window.FC = window.FC || {};
       const theme = { kind: 'flip', color: (rgb) => css(rgb), frame: this.frame };
       if (c.type === 'icon') {
         const ic = c.icon || {};
-        const src = ic.kind === 'weather' ? FC.svgURL(FC.weatherSVG(ic.code, ic.night, 'flip'))
+        const src = ic.kind === 'weather' ? FC.svgURL(FC.weatherSVG(ic.code, ic.night, 'flip', !!ic.animate))
           : ic.kind === 'glyph' ? FC.svgURL(FC.glyphSVG(ic.name, 'flip')) : ic.src;
         t.show('icon:' + src, (face) => {
           face.innerHTML = '';

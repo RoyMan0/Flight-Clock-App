@@ -1297,6 +1297,42 @@ FC.FIXTURES = [
   "label": "Unknown module (pixels)",
   "plugin": "some_new_plugin",
   "model": null
+ },
+ {
+  "label": "Tracked flight (leg of a trip)",
+  "plugin": "specific_flight_tracker",
+  "model": {
+   "index": 0,
+   "count": 1,
+   "units": "mi",
+   "details": true,
+   "city": "Des Moines",
+   "poi": null,
+   "flight": {
+    "callsign": "UAL1234",
+    "leg": 1,
+    "legs": 3,
+    "origin": "SFO",
+    "destination": "ORD",
+    "origin_color": [
+     103,
+     186,
+     106
+    ],
+    "destination_color": [
+     255,
+     210,
+     80
+    ],
+    "plane_type": "B39M",
+    "registration": "N37522",
+    "progress": 0.68,
+    "dist_remaining": 612,
+    "time_remaining": "1:12",
+    "altitude": 37000,
+    "ground_speed": 468
+   }
+  }
  }
 ];
 // The clock with the forecast by time of day (clock_weather forecast_mode "periods")
