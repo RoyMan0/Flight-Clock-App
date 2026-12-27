@@ -99,6 +99,11 @@ try {
             if ($msg -match "format") { Write-Host "  !! $pid_ can't draw"; $failed = $true }
         }
     }
+    # The airport heatmap's page script and its airport search (airports.json)
+    Get-Ok "$url/desktop/panel/js/heatmap.js" | Out-Null
+    $ap = @((Get-Ok "$url/api/airports/search?q=IAH").Content | ConvertFrom-Json)
+    Write-Host "  airport search: first=$($ap[0].code) $($ap[0].name)"
+    if ($ap[0].code -ne "IAH") { Write-Host "  !! airport search failed"; $failed = $true }
     # Snow Report's resort search reads plugins/snow_report/resorts.json, which must ship in the bundle
     $resorts = @((Get-Ok "$url/api/snow_report/resorts?q=keystone").Content | ConvertFrom-Json)
     Write-Host "  resort search: $($resorts.Count) match(es), first=$($resorts[0].name)"

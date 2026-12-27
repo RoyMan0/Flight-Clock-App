@@ -43,7 +43,7 @@
     clock_weather: 'Clock & Weather', flight_tracker: 'Overhead Flights', specific_flight_tracker: 'Specific Flights',
     stock_ticker: 'Stock Ticker', snow_report: 'Snow Report', sports: 'Sports', world_daylight: 'World Daylight',
     ap_news: 'Breaking News', event_countdown: 'Event Countdown', transit: 'Transit', world_clock: 'World Clock',
-    now_playing: 'Now Playing', system_stats: 'System Stats', ai_usage: 'AI Usage', calendar: 'Calendar', maze: 'Maze' };
+    now_playing: 'Now Playing', system_stats: 'System Stats', ai_usage: 'AI Usage', calendar: 'Calendar', airport_heatmap: 'Airport Heatmap', maze: 'Maze' };
   let catalog = null, tab = 'modules';
 
   function opts(sel, items, value) {
@@ -81,7 +81,7 @@
       FC.FIXTURES.forEach((f, i) => {
         if (seen.has(f.plugin)) return;
         seen.add(f.plugin);
-        grid.appendChild(card(PLUGIN_NAMES[f.plugin] || f.plugin, 'live data', url(i, screen, kase, color), size));
+        grid.appendChild(card(PLUGIN_NAMES[f.plugin] || f.plugin, f.model && f.model.demo ? 'sample data' : 'live data', url(i, screen, kase, color), size));
       });
     } else if (tab === 'modules') {
       const size = caseOf(kase).size;

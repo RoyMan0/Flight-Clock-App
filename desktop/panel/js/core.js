@@ -22,6 +22,8 @@
   };
   const viz = window.__viz = new FC.Viz(screenEl);   // Now Playing's "viz_*" styles, over any screen
 
+  const heat = window.__heat = new FC.Heatmap(screenEl);   // Airport Heatmap, over any screen
+
   let prefs = { screen: 'led', case: 'none', case_color: '', led_style: 'round', bezel: true, glow: true, flip_sound: false };
   let state = null;          // {plugin, model} from /api/display/model (or a fixture)
   let frame = null;          // latest raw pixels
@@ -41,6 +43,7 @@
     for (const [name, s] of Object.entries(screens)) s.show(name === prefs.screen);
     for (const s of Object.values(screens)) s.applyPrefs(prefs);
     viz.setScreen(prefs.screen);
+    heat.setScreen(prefs.screen);
     lastBoard = '';
     resize();
     relayout();
@@ -110,6 +113,7 @@
     const on = !preview && !!state && state.plugin === 'now_playing' && !!(state.model && state.model.can_skip);
     body.classList.toggle('np-skip', on);
     viz.setModel(state && state.plugin === 'now_playing' ? state.model : null);
+    heat.setModel(state && state.plugin === 'airport_heatmap' ? state.model : null);
     body.classList.toggle('np-paused', on && !!state.model.paused);
     document.querySelector('.np-main').title = on && state.model.paused ? 'Play' : 'Pause';
   }
@@ -241,7 +245,7 @@
       case_color: params.get('color') || '', led_style: params.get('led_style') || 'round',
       bezel: params.get('bezel') !== '0', glow: true,
     });
-    if ((params.get('screen') || 'flipboard') === 'led' && !params.get('viz') && params.get('sample') !== '0') {
+    if ((params.get('screen') || 'flipboard') === 'led' && !params.get('viz') && params.get('sample') !== '0' && !(fx.model && fx.model.demo)) {
       // The LED screen: this module's real picture from its current data (the app draws it
       // off-screen); sample data can't go through the Pi's renderers
       fetch(`/api/display/sample/${fx.plugin}`, { cache: 'no-store' }).then(async (r) => {
@@ -253,7 +257,7 @@
     } else {
       gotFrame(demoFrame(), 100);
     }
-    npControls();                 // feeds the visualizer in ?viz= previews
+    npControls();                 // feeds the visualizer in ?viz= previews, and the heatmap
   } else {
     fetch('/api/desktop/settings').then((r) => r.json()).then(window.applyPrefs).catch(() => window.applyPrefs({}));
     pollFrame();

@@ -25,7 +25,7 @@ PLUGIN_NAMES = {
     "ap_news": "Breaking News", "event_countdown": "Event Countdown",
     "transit": "Transit Arrivals/Departures", "world_clock": "World Clock",
     "now_playing": "Now Playing", "system_stats": "System Stats", "ai_usage": "AI Usage",
-    "calendar": "Calendar", "maze": "Maze",
+    "calendar": "Calendar", "airport_heatmap": "Airport Heatmap", "maze": "Maze",
 }
 HIDDEN_PLUGINS = set()                      # modules left out of the Show Module menu
 

@@ -1333,6 +1333,12 @@ FC.FIXTURES = [
     "ground_speed": 468
    }
   }
+ },
+ {
+  "label": "Airport Heatmap",
+  "plugin": "airport_heatmap",
+  "model": { "demo": true, "code": "IAH", "name": "George Bush Intercontinental Airport", "lat": 29.9844, "lon": -95.3414,
+             "range_mi": 60, "arrivals": 450, "departures": 450, "live": 12, "since": 1766800000, "replay": true, "show_labels": true }
  }
 ];
 // The clock with the forecast by time of day (clock_weather forecast_mode "periods")

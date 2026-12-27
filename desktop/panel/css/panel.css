@@ -49,6 +49,11 @@ body.viz-strip[data-screen="eink"] #viz-progress { background: rgba(34, 34, 31, 
 body.viz-strip[data-screen="eink"] #viz-progress span { background: #22221f; transition: none; }
 body.viz-on[data-screen="eink"].viz-paused #viz { filter: none; }
 
+/* ---- Airport Heatmap (js/heatmap.js) -------------------------------------------- */
+#screen > #heat { z-index: 4; display: none; background: #000; }
+body.heat-on #screen > #heat { display: block; }
+body.heat-on[data-screen="eink"] #screen > #heat { background: #e8e4d8; }
+
 /* ---- Now Playing ⏮ ⏯ ⏭ (shown on hover while the module is up) ------------- */
 #np-controls { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0;
                transition: opacity .25s; }
