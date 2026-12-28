@@ -1,6 +1,6 @@
 # ✈ Flight Clock for Mac and Windows
 
-The [Flight Clock](https://github.com/RoyMan0/flight-clock-and-more) on your computer: no Raspberry Pi or LED panel needed. It shows the planes flying over your house, the time and weather, and any of 16 modules (sports, stocks, your calendar, ski reports, Now Playing, and more) in a window, in the menu bar or tray, or on your desktop behind everything else.
+The [Flight Clock](https://github.com/RoyMan0/flight-clock-and-more) on your computer: no Raspberry Pi or LED panel needed. It shows the planes flying over your house, the time and weather, and any of 17 modules (sports, stocks, your calendar, ski reports, Now Playing, and more) in a window, in the menu bar or tray, or on your desktop behind everything else.
 
 <img src="docs/app-flipboard.webp" alt="The app on a Mac desktop: the airport flip board in the 80s bedside clock case" width="100%">
 
@@ -10,9 +10,53 @@ It can also look like things the LED panel can't:
 
 - **Screens:** the classic **LED panel**, a vintage **airport flip board** (with the clatter, if you like), or a crisp **colour e-ink** page.
 - **Cases:** an **80s bedside clock** in faux wood, a **mid-century desk clock**, a **vintage Mac SE** or an **iMac G3** in all its candy colours. Any screen in any case.
+- **An [airport heatmap](#airport-heatmap)** that draws every arrival and departure in high resolution.
 - **Music visualizers** for Now Playing, in the style of Winamp and the old iTunes visualizer, with ⏮ ⏯ ⏭ buttons on the clock for Spotify and Apple Music.
 
 > **Want the real thing?** Build the LED version on a Raspberry Pi: parts list and one-command install at **[Flight Clock for Raspberry Pi](https://github.com/RoyMan0/flight-clock-and-more)**. Or have me build one for you ($230–250): [rdhobbs@gmail.com](mailto:rdhobbs@gmail.com?subject=Flight%20Clock%20build).
+
+---
+
+## What it can show
+
+There are 17 modules, the same ones as the Raspberry Pi clock. Turn on the ones you want and set their order and time on screen:
+
+| Module | What it shows |
+|---|---|
+| **Clock & Weather** | Time, date, temperature, and the next 3 days (or Morning / Afternoon / Evening / Night) with animated weather icons. Weather, air quality, airport delay and ISS alerts. |
+| **Overhead Flights** | Planes passing overhead: airline logo, route, delays colour-coded, aircraft type, distance and altitude, or a radar view of everything nearby. Interrupts the rotation when one appears, with an optional chime. |
+| **Specific Flight Tracker** | A flight you name, from takeoff to landing: progress, time left, speed, altitude, and what it's flying over. Connecting flights too: add each leg of a trip and it follows them one after the other. |
+| **Airport Heatmap** | Every arrival and departure at an airport you pick, building up into a glowing map of the routes planes really fly, coloured by altitude, with the planes in the air now as white dots. [More below](#airport-heatmap). |
+| **Sports** | Live and upcoming games for your leagues and teams (NFL, NBA, MLB, NHL, college and soccer), with score alerts. |
+| **Stock Ticker** | Prices and daily changes for your stocks and ETFs. |
+| **Calendar** | Upcoming events from iCloud, Google or any calendar link, one at a time or as a list, with reminders. |
+| **Snow Report** | New snow, base, runs and lifts open, and the forecast for ski resorts anywhere. |
+| **Now Playing** | The song on Spotify, Apple Music (on a Mac) or anything that scrobbles to Last.fm, as album art, EQ bars or a full-screen visualizer. |
+| **Transit** | Train and bus arrivals for your stops (Chicago, Denver, New York and more). |
+| **World Clock** | The time in any cities you pick, coloured by day and night. |
+| **World Daylight** | A world map with the day/night line, the sun and the moon. |
+| **Breaking News** | AP headlines, from the topics you choose: top news, world, politics, technology, science, sports and more. |
+| **Event Countdown** | Days, hours and minutes to your big day. |
+| **System Stats** | CPU, graphics, memory, disk and network for this computer and your other computers. |
+| **AI Usage** | How much of your Claude and ChatGPT Codex plan limits you've used, and when they reset. |
+| **Maze** | Watch it build and solve mazes, or play one yourself from the Display page: against the clock, against the solver, or Pac-Man style with ghosts. |
+
+![Some of the modules on the flip board and e-ink screens: a tracked flight, sports, transit, stocks, world daylight, AI usage, radar, maze and system stats](docs/app-modules.png)
+
+### Airport Heatmap
+
+<img src="docs/airport-heatmap.jpg" alt="The Airport Heatmap of Denver, in the app on the left and on the Raspberry Pi's LED panel on the right" width="100%">
+
+Denver's arrivals and departures in the app, next to the same module on the [Raspberry Pi clock](https://github.com/RoyMan0/flight-clock-and-more). Pick any airport in Settings and the app follows every plane around it and draws its path.
+
+- **Colour is height above the airport.** Arrivals come in blue and purple and turn red as they descend; departures leave red and orange and turn green, then blue, as they climb.
+- **Brightness is traffic:** the more planes use a path, the brighter it glows.
+- **It starts empty** and records while the app is open. The first flights appear after 10–15 minutes, and a busy airport takes shape in an hour or two. Each time it comes on, a time-lapse replays the build-up.
+- You choose the area (30 to 100 miles to each side) and how many days to keep. No key needed; it downloads roughly 100–200 MB a day while it's on.
+
+<img src="docs/airport-heatmap-busy.webp" alt="The heatmap with 900 sample flights: dense glowing arrival and departure routes" width="100%">
+
+<sub>With 900 flights on the map (sample data, not real traffic).</sub>
 
 ---
 
