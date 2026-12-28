@@ -92,7 +92,7 @@ The first time it opens, a setup page asks for:
 
 - **Your location:** click **Use my Mac's/PC's location**, or type your address. It's how the clock finds planes over you and your weather.
 - **Which modules to show.**
-- **API keys:** optional and free. Planes overhead work without any; a free [Tomorrow.io](https://app.tomorrow.io/signup) key adds the weather, and free [AirLabs](https://airlabs.co/signup) / [FlightAware](https://www.flightaware.com/aeroapi/signup/personal) keys fill in more flight routes.
+- **API keys:** optional and free. Planes overhead and the weather work without any. With a free [Tomorrow.io](https://app.tomorrow.io/signup) key the weather comes from there instead of Open-Meteo, and free [AirLabs](https://airlabs.co/signup) / [FlightAware](https://www.flightaware.com/aeroapi/signup/personal) keys fill in more flight routes.
 
 > **Also have a Pi Flight Clock?** If the app and your Pi use the **same API keys**, they share those keys' allowances, but each one only tracks its own usage, so neither sees the total and together they can use up a monthly limit early. Use **different keys** in the app, or **turn off the modules** you don't need here (for example, Overhead Flights if the Pi already shows them).
 
@@ -127,7 +127,7 @@ If you enjoy Flight Clock, tips are always appreciated:
 
 Flight Clock grew out of **[plane-tracker-rgb-pi](https://github.com/c0wsaysmoo/plane-tracker-rgb-pi)** by **c0wsaysmoo**, which builds on **[its-a-plane-python](https://github.com/ColinWaddell/its-a-plane-python)** by **Colin Waddell**, with forks and ideas from **[a10kiloham](https://github.com/a10kiloham/plane-tracker-rgb-pi)**, **[yashmulgaonkar](https://github.com/yashmulgaonkar/plane-tracker-rgb-pi)** and **[ajplotkin](https://github.com/ajplotkin/plane-tracker-rgb-pi-f24only)**. Thank you all. On top of that I've added the module system and all the modules beyond the clock and flights, the setup wizard and config pages, and this app with its screens, cases and visualizers.
 
-Built with [pywebview](https://pywebview.flowrl.com) and [PyInstaller](https://pyinstaller.org). Weather from [Tomorrow.io](https://www.tomorrow.io), aircraft positions from [adsb.fi](https://adsb.fi), [adsb.lol](https://adsb.lol), [OpenSky](https://opensky-network.org) and [Flightradar24](https://www.flightradar24.com).
+Built with [pywebview](https://pywebview.flowrl.com) and [PyInstaller](https://pyinstaller.org). Weather from [Open-Meteo](https://open-meteo.com) or [Tomorrow.io](https://www.tomorrow.io), aircraft positions from [adsb.fi](https://adsb.fi), [adsb.lol](https://adsb.lol), [OpenSky](https://opensky-network.org) and [Flightradar24](https://www.flightradar24.com).
 
 ---
 

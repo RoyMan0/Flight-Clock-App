@@ -27,7 +27,7 @@ You only need to do this once. After that it opens normally.
 On first launch a setup window asks for:
 
 - **Your location.** Click *Use my Mac's location*, or type in latitude and longitude. It's used to find planes overhead and for weather.
-- **API keys** (optional). The flight tracker works without keys. For weather, get a free key from [tomorrow.io](https://www.tomorrow.io) and paste it in.
+- **API keys** (optional). The flight tracker and the weather work without any. If you have a free [tomorrow.io](https://www.tomorrow.io) key, paste it in to get the weather from there instead.
 - **Which modules to show.**
 
 Click **Save & Start** and the display appears.
