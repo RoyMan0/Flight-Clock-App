@@ -41,7 +41,7 @@ try {
     if (-not $geo.ok -or -not $geo.results) { Write-Host "  !! address lookup failed"; $failed = $true }
     # The wizard's Save & Start (its ~15 config writes in a row once failed on Windows)
     $body = @{ location = @{ lat = 41.8781; lon = -87.6298; units = "imperial"; clock_format = "12hr"; search_radius_nm = 3;
-                             journey_code = "ORD"; min_altitude = 8000; flight_email = "" };
+                             journey_code = "ORD"; min_altitude = 8000 };
                secrets = @{ tomorrow_api_key = ""; airlabs_key = ""; flightaware_key = ""; owm_api_key = "" };
                plugins = @(@{ id = "clock_weather"; enabled = $true; duration = 30 }, @{ id = "flight_tracker"; enabled = $true; duration = 30 }) } |
             ConvertTo-Json -Depth 8

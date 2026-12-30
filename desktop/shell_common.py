@@ -278,7 +278,7 @@ class ShellBase:
 
     def start_update_checks(self):
         """core-src utilities/update_check does the schedule (about once a day), the settings
-        pages' banner and the email; the shell supplies the release lookup and its own notice."""
+        pages' banner; the shell supplies the release lookup and its own notice."""
         from utilities import update_check
         update_check.set_checker(self._find_release, on_new=self._on_new_update)
         if not self.setup_mode:
