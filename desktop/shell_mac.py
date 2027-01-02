@@ -27,7 +27,7 @@ from webview.platforms.cocoa import BrowserView
 
 import runtime
 import settings
-from shell_common import SEP, ShellBase
+from shell_common import SEP, ShellBase, whats_new
 
 log = logging.getLogger("desktop.shell")
 
@@ -626,6 +626,7 @@ class Shell(ShellBase):
         alert = AppKit.NSAlert.alloc().init()
         alert.setMessageText_(message)
         if update:
+            alert.setInformativeText_(whats_new(update))
             alert.addButtonWithTitle_("Download")
             alert.addButtonWithTitle_("Later")
         AppKit.NSApp.activateIgnoringOtherApps_(True)

@@ -29,7 +29,7 @@ import webview
 import runtime
 import settings
 import win_tray
-from shell_common import ShellBase
+from shell_common import ShellBase, whats_new
 
 log = logging.getLogger("desktop.shell")
 
@@ -819,7 +819,8 @@ class Shell(ShellBase):
 
     def alert(self, message, update=None):
         if update:
-            if win_tray.message_box(f"{message}\n\nDownload it now?", yes_no=True):
+            text = "\n\n".join(t for t in (message, whats_new(update), "Download it now?") if t)
+            if win_tray.message_box(text, yes_no=True):
                 runtime.open_path(update["url"])
         else:
             win_tray.message_box(message)

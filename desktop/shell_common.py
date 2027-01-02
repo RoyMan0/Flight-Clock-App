@@ -6,6 +6,7 @@ the update check. shell_mac.py and shell_win.py subclass ShellBase.
 
 import json
 import logging
+import re
 import threading
 import time
 import urllib.request
@@ -285,8 +286,8 @@ class ShellBase:
             update_check.start()
 
     def _find_release(self):
-        """The newest GitHub release if it's newer than this copy: {"version", "url"} (the
-        installer for this computer), else None. Raises when GitHub can't be reached."""
+        """The newest GitHub release if it's newer than this copy: {"version", "url" (the
+        installer for this computer), "changes" (from its notes)}, else None. Raises when GitHub can't be reached."""
         req = urllib.request.Request(
             f"https://api.github.com/repos/{RELEASES_REPO}/releases/latest",
             headers={"Accept": "application/vnd.github+json", "User-Agent": f"FlightClock/{__version__}"})
@@ -297,12 +298,13 @@ class ShellBase:
             return None
         asset = next((a["browser_download_url"] for a in rel.get("assets", [])
                       if a.get("name", "").endswith(self.INSTALLER_SUFFIX)), None)
-        return {"version": latest, "url": asset or rel.get("html_url")}
+        return {"version": latest, "url": asset or rel.get("html_url"),
+                "changes": release_changes(rel.get("body"))}
 
     def _on_new_update(self, info):
         """A newer version turned up (once per version, across restarts): the menu item, and
         an alert unless the person is already checking from the menu (that shows its own)."""
-        self._update = {"version": info["version"], "url": info["url"]}
+        self._update = {k: info.get(k) for k in ("version", "url", "changes")}
         if not self._checking:
             self.alert(f"Flight Clock {info['version']} is available.", self._update)
 
@@ -315,7 +317,7 @@ class ShellBase:
         finally:
             self._checking = False
         if info.get("available"):
-            self._update = {"version": info["version"], "url": info["url"]}
+            self._update = {k: info.get(k) for k in ("version", "url", "changes")}
             message = f"Flight Clock {info['version']} is available."
         elif info.get("error"):
             message = "Couldn't check for updates right now."
@@ -323,6 +325,39 @@ class ShellBase:
             message = f"You're up to date (Flight Clock {__version__})."
         if interactive:
             self.alert(message, self._update if info.get("available") else None)
+
+
+def whats_new(update) -> str:
+    """The update alert's list of changes, or "" when there are none."""
+    changes = (update or {}).get("changes")
+    return "What's new:\n" + "\n".join(f"• {c}" for c in changes) if changes else ""
+
+
+def release_changes(body, limit=6) -> list:
+    """What's new, from a release's notes (Markdown) as short plain lines: the first sentence of
+    each bullet, and headings that name something ("New: Airport Heatmap"). Stops at Downloads."""
+    out = []
+    for line in (body or "").splitlines():
+        line = line.strip()
+        bullet = re.match(r"[-*+]\s+(.*)", line)
+        heading = re.fullmatch(r"\*\*(.+?)\*\*|#+\s*(.+)", line)
+        if not (bullet or heading):
+            continue
+        text = bullet.group(1) if bullet else heading.group(1) or heading.group(2)
+        text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)               # pictures
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)          # links → their text
+        text = re.sub(r"\*\*|`", "", text).strip()
+        if heading:
+            if text.lower().startswith("download"):
+                break
+            if ": " not in text:                                       # just "Improved", "Changed"
+                continue
+        text = re.split(r"(?<=[.!])\s", text, maxsplit=1)[0].rstrip(".")
+        if len(text) > 140:
+            text = text[:139].rsplit(" ", 1)[0] + "…"
+        if text:
+            out.append(text)
+    return out[:limit]
 
 
 def version_tuple(v):
